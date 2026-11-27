@@ -58,7 +58,8 @@ public class EmbeddedFontResolver : IFontResolver
     static EmbeddedFontResolver()
     {
         InstalledFonts = [];
-        SSupportedFonts = Directory.GetFiles("./Fonts/", "*.ttf", SearchOption.AllDirectories);
+        string fontsDir = Path.Combine(AppContext.BaseDirectory, "Fonts");
+        SSupportedFonts = Directory.GetFiles(fontsDir, "*.ttf", SearchOption.AllDirectories);
         SetupFontsFiles(SSupportedFonts);
     }
 

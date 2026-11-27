@@ -1,11 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Infoware.PDF;
+﻿using Infoware.PDF;
 using Infoware.PDF.EmbeddedFonts;
 using Infoware.PDF.Helpers;
 using PdfSharpCore.Drawing;
+using PdfSharpCore.Fonts;
 using PdfSharpCore.Pdf;
+using System;
+using System.Collections.Generic;
+using System.Text;
 
 namespace Test
 {
@@ -15,13 +16,16 @@ namespace Test
         {
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
             FontResolverExtensions.SetEmbeddedFontResolver();
-            
+
+
+            var testFont = GlobalFontSettings.FontResolver?.ResolveTypeface("Arial", false, false);
+
             PdfDocument document = new();
             using (var generador = Generator.Instance(document))
             {
                 generador
-                    .NewPage();
-                    //.DrawImage(@"C:\Users\vicos\Pictures\Camera Roll\WIN_20210206_16_36_37_Pro.jpg", 100, 100, new PdfSharp.Drawing.XSize(300, 300), true)
+                    .NewPage()
+                    .DrawImage(@"C:\test\321.PNG", 100, 100, new XSize(300, 300), true);
                     //.DrawImage(@"C:\Users\vicos\Pictures\Camera Roll\WIN_20210206_16_36_37_Pro.jpg", 100, 400, new PdfSharp.Drawing.XSize(300, 300), false);
 
                 generador
